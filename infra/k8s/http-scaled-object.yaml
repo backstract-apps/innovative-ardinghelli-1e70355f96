@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: innovative-ardinghelli-1e70355f96-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-2add24-coll-65c808c00e514d6aa60c884563e2e7a5/ # e.g. /infallible-naveen-... innovative-ardinghelli-1e70355f96/
+  scaleTargetRef:
+    name: innovative-ardinghelli-1e70355f96-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: innovative-ardinghelli-1e70355f96-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

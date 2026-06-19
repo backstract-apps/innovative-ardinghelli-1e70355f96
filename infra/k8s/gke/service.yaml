@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: innovative-ardinghelli-1e70355f96-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: innovative-ardinghelli-1e70355f96
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort
